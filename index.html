@@ -407,6 +407,22 @@ pre.rep{text-align:left;white-space:pre-wrap;font:13.5px/1.5 var(--sans);backgro
 .rrow button{flex:none;min-height:44px;min-width:92px}
 .rh{margin:12px 0 4px;font-size:15px}.rrow .tag{align-self:flex-start;margin-top:3px}.seg3 button{font-size:14px;padding:0 6px}.rh:first-child{margin-top:0}
 nav button span{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* v28 · Rutina pro */
+.rbox{border-bottom:1px solid var(--line)}.rbox:last-child{border-bottom:0}.rbox .rrow{border-bottom:0}
+.rbox.open{background:color-mix(in srgb,var(--acc) 6%,transparent);border-radius:12px;padding:0 8px 10px;margin:0 -8px}
+.racts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}.racts button{min-height:44px}
+.racts button[disabled]{opacity:.35}
+button.danger{color:#ff8a9e;border-color:color-mix(in srgb,#ff5a7a 45%,transparent)}
+.nrow{display:flex;gap:6px;align-items:stretch}.nrow input{flex:1;min-width:0}.nrow button{flex:none;min-height:44px}
+.nmini{font-size:12.5px;color:var(--acc);margin-top:2px}
+.nfija{margin:0 0 8px;font-size:14px;color:var(--acc);display:flex;gap:6px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 12px;border-radius:20px;font-size:13.5px;white-space:nowrap}
+.chips button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink)}
+.sem7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.sem7 div{border:1px solid var(--line);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.sem7 b{font-size:11px;font-weight:700}.sem7 .hoy{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 </style>
 </head>
 <body>
@@ -508,7 +524,7 @@ const diaTema=()=>{const e=diaElegido();return e===null?new Date().getDay():e};
 const theme=()=>THEMES[diaTema()];
 const RPE={1:"Muy suave, casi reposo",2:"Suave, respiración fácil",3:"Ligero, cómodo",4:"Moderado-bajo, plática fluida",5:"Constante, aún conversas",6:"Firme: quedan unas 4 reps en reserva",7:"Quedan unas 3 reps en reserva",8:"Exigente: quedan unas 2 reps",9:"Muy pesado: queda 1 rep",10:"Máximo / fallo"};
 const KEY="xolo-app-v1";
-const blank={v:16,rut:{add:[],quita:[],propios:[]},preg:{sup:"",nom:"",nomTxt:"",incl:"",otro:"",f:"",vista:false},ses:[],peso:[],auth:{},ficha:{A:[],B:[],dias:["","","","","","",""]},prof:{nombre:"",fecha:"",vig:"",molestia:""},cfg:{masc:true,nombre:"Xolo",calDentro:true,tope:40,reporte:false,sonido:true,descanso:90,vol:"medio",cuenta:true,sobre:false,tema:"dark"},sel:{},enviados:{},draft:null};
+const blank={v:17,rut:{orden:[],notas:{},add:[],quita:[],propios:[]},preg:{sup:"",nom:"",nomTxt:"",incl:"",otro:"",f:"",vista:false},ses:[],peso:[],auth:{},ficha:{A:[],B:[],dias:["","","","","","",""]},prof:{nombre:"",fecha:"",vig:"",molestia:""},cfg:{masc:true,nombre:"Xolo",calDentro:true,tope:40,reporte:false,sonido:true,descanso:90,vol:"medio",cuenta:true,sobre:false,tema:"dark"},sel:{},enviados:{},draft:null};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const num=(v,d,min,max)=>{const n=parseFloat(String(v??"").replace(",","."));return Number.isFinite(n)&&n>=min&&n<=max?n:d};
@@ -527,7 +543,7 @@ function clean(o){
   const r=structuredClone(blank);
   const ru=o.rut&&typeof o.rut==="object"?o.rut:{};const ids=a=>Array.isArray(a)?[...new Set(a.map(String).filter(x=>/^[uv]_[a-z0-9]+$/.test(x)))].slice(0,300):[];
   const vistos=new Set();
-  r.rut={add:ids(ru.add),quita:ids(ru.quita),propios:(Array.isArray(ru.propios)?ru.propios:[]).filter(p=>p&&/^u_[a-z0-9]+$/.test(p.id)&&typeof p.n==="string"&&p.n.trim()&&(p.casa||p.gym)&&!vistos.has(p.id)&&vistos.add(p.id)).slice(0,60).map(p=>({id:p.id,n:p.n.trim().slice(0,60),g:"Mis ejercicios",casa:!!p.casa,gym:!!p.gym,rep:"agregado por ti",prov:false,propio:true,tipo:p.fase&&p.fase!=="ent"?"t":(p.tipo==="t"?"t":"f"),fase:["cal","ent","est"].includes(p.fase)?p.fase:"ent"}))};
+  r.rut={orden:ids(ru.orden),notas:Object.fromEntries(Object.entries(ru.notas&&typeof ru.notas==="object"?ru.notas:{}).filter(([k,v])=>/^[uv]_[a-z0-9]+$/.test(k)&&typeof v==="string"&&v.trim()).slice(0,300).map(([k,v])=>[k,v.trim().slice(0,140)])),add:ids(ru.add),quita:ids(ru.quita),propios:(Array.isArray(ru.propios)?ru.propios:[]).filter(p=>p&&/^u_[a-z0-9]+$/.test(p.id)&&typeof p.n==="string"&&p.n.trim()&&(p.casa||p.gym)&&!vistos.has(p.id)&&vistos.add(p.id)).slice(0,60).map(p=>({id:p.id,n:p.n.trim().slice(0,60),g:"Mis ejercicios",casa:!!p.casa,gym:!!p.gym,rep:"agregado por ti",prov:false,propio:true,tipo:p.fase&&p.fase!=="ent"?"t":(p.tipo==="t"?"t":"f"),fase:["cal","ent","est"].includes(p.fase)?p.fase:"ent"}))};
   const LP=Object.fromEntries(r.rut.propios.map(p=>[p.id,p]));
   const known=id=>!!((BYID[id]&&!BYID[id].propio)||LP[id]);
   if(o.ses!==undefined&&!Array.isArray(o.ses))throw new Error("sesiones inválidas");
@@ -619,9 +635,10 @@ const isAuth=c=>{if(!revisada()||vencida()||S.prof.fecha>todayStr())return false
 const revIncompleta=()=>!revisada()&&!!(S.prof.nombre.trim()||S.prof.fecha||S.prof.vig);
 const modo=()=>revisada()?((vencida()||S.prof.fecha>todayStr())?"vencida":"prof"):(revIncompleta()?"vencida":"prov");
 const enLugar=c=>lugar==="casa"?c.casa:c.gym;
-const RU=()=>S.rut||{add:[],quita:[],propios:[]};
+const RU=()=>{if(!S.rut)S.rut={orden:[],notas:{},add:[],quita:[],propios:[]};if(!S.rut.orden)S.rut.orden=[];if(!S.rut.notas)S.rut.notas={};return S.rut};
+const ordIdx=c=>{const i=RU().orden.indexOf(c.id);return i<0?100000+CAT.indexOf(c):i};const porOrden=(a,b)=>ordIdx(a)-ordIdx(b);
 const enRutinaProv=c=>(c.prov||c.propio||RU().add.includes(c.id));
-const pool=fase=>CAT.filter(c=>enLugar(c)&&c.fase.split("|").includes(fase)&&!RU().quita.includes(c.id)&&(modo()==="prof"?isAuth(c):modo()==="prov"?enRutinaProv(c):false));
+const pool=fase=>CAT.filter(c=>enLugar(c)&&c.fase.split("|").includes(fase)&&!RU().quita.includes(c.id)&&(modo()==="prof"?isAuth(c):modo()==="prov"?enRutinaProv(c):false)).sort(porOrden);
 
 function puestosActivos(ab){
   if(modo()!=="prof")return[];
@@ -754,41 +771,57 @@ if(d.pq){const [k,v]=d.pq.split("|");S.preg[k]=S.preg[k]===v?"":v;b.parentNode.q
 if(b.id==="bvOk"||b.id==="bvLater"){if(b.id==="bvOk"){S.preg.sup=$("pq_sup").value.trim().slice(0,600);S.preg.nomTxt=$("pq_nomTxt").value.trim().slice(0,300);S.preg.otro=$("pq_otro").value.trim().slice(0,600);if(S.preg.sup||S.preg.nom||S.preg.incl||S.preg.otro)S.preg.f=todayStr()}
 S.preg.vista=true;if(save()){if(b.id==="bvOk")toast("Respuestas guardadas");w.remove();render(false,true)}}})}
 
-/* ---------- v27 · pestaña Rutina: agregar y quitar ejercicios (revisada con 2 IAs) ---------- */
-let rutQ="",rutNew={n:"",tipo:"f",fase:"ent",gym:true,casa:false,tocoL:false};
+/* ---------- v28 · Rutina pro: ordenar, notas fijas, editar propios, grupos, mi semana ---------- */
+let rutQ="",rutG="",rutOpen="",rutEdit="",rutNew={n:"",tipo:"f",fase:"ent",gym:true,casa:false,tocoL:false};
 const FASE_N={cal:"Calentamiento",ent:"Bloque principal",est:"Estiramiento"};
 const normT=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const gCorto=g=>String(g).split(/ — |: | \(/)[0].replace(/ \(.*$/,"");
+function notaFija(it){const n=RU().notas[it.id];return n?`<p class="nfija">${ic("alert",14)} Tu nota: ${esc(n)}</p>`:""}
 function rutOk(c){const M=modo();return M==="prof"?isAuth(c):M==="prov"?enRutinaProv(c):false}
 function rutEstado(c){const a=authOf(c),M=modo();if(M!=="prof")return"";if(isAuth(c))return a.m==="C"?`<span class="tag cond">C · ${esc(a.cond)}</span>`:`<span class="tag ok">S · autorizado</span>`;
 if(a.rev===S.prof.fecha&&a.m==="N")return`<span class="tag">No autorizado en esta revisión</span>`;if(a.rev===S.prof.fecha&&a.m==="C")return`<span class="tag">C sin condición escrita</span>`;return`<span class="tag">Pendiente de tu profesional</span>`}
-function rutRow(c,btn){return `<div class="rrow"><div><b>${esc(c.n)}</b><span class="mut sm">${c.tipo==="t"?"por minutos":"series y repeticiones"}${c.propio?" · propio":""}${c.gym&&c.casa?" · gimnasio y casa":""}</span>${rutEstado(c)}</div>${btn}</div>`}
-function rutRes(){const q=normT(rutQ.trim());if(q.length<2)return `<p class="mut sm" style="margin:8px 0 0">Escribe al menos 2 letras.</p>`;const R=RU(),M=modo();
-const all=CAT.filter(c=>enLugar(c)&&!R.quita.includes(c.id)&&!rutOk(c)&&!(M==="prof"&&(c.propio||R.add.includes(c.id)))&&normT(c.n+" "+c.g).includes(q));
-const res=all.slice(0,12);if(!res.length)return `<p class="mut">Sin resultados. Puedes crearlo abajo.</p>`;
-return res.map(c=>{const a=authOf(c),esN=M==="prof"&&a.rev===S.prof.fecha&&a.m==="N";return rutRow(c,esN?`<span class="mut sm" style="max-width:96px;text-align:right">Marcado N por tu profesional</span>`:`<button class="on" data-ra="${c.id}" aria-label="Agregar ${esc(c.n)}">Agregar</button>`)}).join("")+(all.length>12?`<p class="mut sm">Mostrando 12 de ${all.length}. Escribe algo más específico.</p>`:"")}
+function rutRow(c,btn){const n=RU().notas[c.id];return `<div class="rrow"><div><b>${esc(c.n)}</b><span class="mut sm">${c.tipo==="t"?"por minutos":"series y repeticiones"}${c.propio?" · propio":""}${c.gym&&c.casa?" · gimnasio y casa":""}</span>${rutEstado(c)}${n?`<span class="nmini">Nota: ${esc(n)}</span>`:""}</div>${btn}</div>`}
+/* fila activa con opciones: subir, bajar, nota, editar (propios) y quitar */
+function rutRowAct(c,f,i,L){const open=rutOpen===f+c.id;
+return `<div class="rbox${open?" open":""}">${rutRow(c,`<button data-ro="${f+c.id}" aria-expanded="${open}" aria-label="Opciones de ${esc(c.n)}">${open?"Cerrar":"Opciones"}</button>`)}
+${open?`<div class="racts"><button data-rmv="${f}|${c.id}|-1" ${i===0?"disabled":""} aria-label="Subir ${esc(c.n)}">↑ Subir</button><button data-rmv="${f}|${c.id}|1" ${i===L.length-1?"disabled":""} aria-label="Bajar ${esc(c.n)}">↓ Bajar</button>${c.propio?`<button data-red="${c.id}">Editar</button>`:""}<button data-rq="${c.id}" class="danger" aria-label="Quitar ${esc(c.n)} de toda tu rutina">Quitar</button></div>
+<label for="nt_${c.id}" class="sm mut" style="margin-top:8px">Nota fija (equipo, ajuste, recordatorio). No es indicación de tu profesional.</label><div class="nrow"><input id="nt_${c.id}" maxlength="140" placeholder="Ej. asiento en 4, banda verde" value="${esc(RU().notas[c.id]||"")}"><button data-rnota="${c.id}">Guardar nota</button></div>`:""}</div>`}
+function rutRes(){const q=normT(rutQ.trim());const R=RU(),M=modo();if(q.length<2&&!rutG)return `<p class="mut sm" style="margin:8px 0 0">Escribe al menos 2 letras o elige un grupo.</p>`;
+const all=CAT.filter(c=>enLugar(c)&&!R.quita.includes(c.id)&&!rutOk(c)&&!(M==="prof"&&(c.propio||R.add.includes(c.id)))&&(!rutG||gCorto(c.g)===rutG)&&(q.length<2||normT(c.n+" "+c.g).includes(q)));
+const res=all.slice(0,15);if(!res.length)return `<p class="mut">Sin resultados. Puedes crearlo abajo.</p>`;
+return res.map(c=>{const a=authOf(c),esN=M==="prof"&&a.rev===S.prof.fecha&&a.m==="N";return rutRow(c,esN?`<span class="mut sm" style="max-width:96px;text-align:right">Marcado N por tu profesional</span>`:`<button class="on" data-ra="${c.id}" aria-label="Agregar ${esc(c.n)}">Agregar</button>`)}).join("")+(all.length>15?`<p class="mut sm">Mostrando 15 de ${all.length}. Escribe algo más específico.</p>`:"")}
+function rutForm(p){const v=p||rutNew,edit=!!p,fEnt=v.fase==="ent",pre=edit?"re":"rn";
+return `<div class="card" id="${edit?"rutEditCard":"rutNewCard"}"><h3 class="rh">${edit?"Editar ejercicio propio":"Crear ejercicio propio"}</h3>
+<label for="${pre}N">Nombre (como tú lo llamas)</label><input id="${pre}N" maxlength="60" value="${esc(v.n)}">
+<p class="sm mut" style="margin:10px 0 6px">Parte de la sesión</p><div class="seg seg3">${Object.entries(FASE_N).map(([k,l])=>`<button data-${pre}f="${k}" class="${v.fase===k?"on":""}" aria-pressed="${v.fase===k}">${k==="ent"?"Principal":l}</button>`).join("")}</div>
+${fEnt?`<p class="sm mut" style="margin:10px 0 6px">Cómo se registra</p><div class="seg">${[["f","Series y reps"],["t","Por minutos"]].map(([k,l])=>`<button data-${pre}t="${k}" class="${v.tipo===k?"on":""}" aria-pressed="${v.tipo===k}">${l}</button>`).join("")}</div>`:`<p class="sm mut" style="margin:10px 0 0">En ${v.fase==="cal"?"calentamiento":"estiramiento"} se registra por minutos.</p>`}
+<p class="sm mut" style="margin:10px 0 6px">Dónde lo haces (puedes elegir los dos)</p><div class="seg">${["gym","casa"].map(k=>`<button data-${pre}l="${k}" class="${v[k]?"on":""}" aria-pressed="${!!v[k]}">${v[k]?"✓ ":""}${k==="gym"?"Gimnasio":"Casa"}</button>`).join("")}</div>
+${edit?`<p class="mut sm" style="margin:8px 0 0">Tus registros anteriores conservan el nombre con el que se guardaron.</p><button class="btn" id="reSave" style="margin-top:12px">Guardar cambios</button><div class="nrow" style="margin-top:8px"><button id="reCancel">Cancelar</button><button id="reDel" class="danger">Borrar ejercicio</button></div>`
+:`<button class="btn" id="rnAdd" style="margin-top:12px">Agregar a mi rutina</button><p class="mut sm" style="margin:6px 0 0">${RU().propios.length}/60 ejercicios propios</p>`}</div>`}
+function miSemana(){const d=S.ficha&&S.ficha.dias||[];if(modo()!=="prof"||!d.some(Boolean))return"";const hoy=new Date().getDay();
+return `<div class="card"><h3 class="rh">Mi semana <span class="mut sm">según tu profesional</span></h3><div class="sem7">${[1,2,3,4,5,6,0].map(i=>`<div class="${i===hoy?"hoy":""}"><span>${DIAS_C[i]}</span><b>${d[i]?"Sesión "+d[i]:"—"}</b></div>`).join("")}</div></div>`}
 function vRut(){const M=modo(),R=RU();if(!rutNew.tocoL){rutNew.gym=lugar==="gym";rutNew.casa=lugar==="casa"}
 const enRut=CAT.filter(c=>enLugar(c)&&rutOk(c)&&!R.quita.includes(c.id));
 const guardados=M==="vencida"?CAT.filter(c=>enLugar(c)&&enRutinaProv(c)&&!R.quita.includes(c.id)):[];
 const quitados=CAT.filter(c=>R.quita.includes(c.id)&&enLugar(c));
 const pend=M==="prof"?CAT.filter(c=>(c.propio||R.add.includes(c.id))&&!isAuth(c)&&enLugar(c)&&!R.quita.includes(c.id)):[];
 const qb=c=>`<button data-rq="${c.id}" aria-label="Quitar ${esc(c.n)} de toda tu rutina">Quitar</button>`;
-const grupos=["cal","ent","est"].map(f=>{const L=enRut.filter(c=>c.fase.split("|").includes(f));return L.length?`<h3 class="rh">${FASE_N[f]} <span class="mut sm">${L.length}</span></h3>`+L.map(c=>rutRow(c,qb(c))).join(""):""}).join("");
-const fEnt=rutNew.fase==="ent";
+const grupos=["cal","ent","est"].map(f=>{const L=enRut.filter(c=>c.fase.split("|").includes(f)).sort(porOrden);return L.length?`<h3 class="rh">${FASE_N[f]} <span class="mut sm">${L.length}</span></h3>`+L.map((c,i)=>rutRowAct(c,f,i,L)).join(""):""}).join("");
+const editP=rutEdit&&R.propios.find(p=>p.id===rutEdit);
+const gs=[...new Set(CAT.filter(c=>enLugar(c)&&c.g!=="Lo que reportas hacer"&&c.g!=="Mis ejercicios").map(c=>gCorto(c.g)))];
 return `<h1>Mi rutina</h1>
 <div class="seg" role="group" aria-label="Lugar">${["gym","casa"].map(l=>`<button data-l="${l}" class="${lugar===l?"on":""}" aria-pressed="${lugar===l}">${l==="gym"?"Gimnasio":"Casa"}</button>`).join("")}</div>
-<p class="mut" style="margin:10px 0">${M==="prof"?"Tienes una revisión vigente de tu profesional: en Hoy solo sale lo autorizado. Lo que agregues queda <b>pendiente</b> hasta que lo marque en Catálogo.":M==="vencida"?"La revisión de tu profesional no está vigente o está incompleta: <b>Hoy no muestra ejercicios</b> hasta tener una revisión válida. Aquí puedes ordenar lo que tienes guardado.":"Lo que agregues aparece en Hoy como parte de lo que haces. Cuando tu profesional revise, solo quedará lo que autorice."} <b>Quitar</b> lo saca de toda tu rutina (gimnasio, casa y todas las fases); lo regresas desde «Quitados».</p>
-${M==="vencida"?(guardados.length?`<div class="card"><h3 class="rh">Guardados · revisión no vigente</h3>${guardados.map(c=>rutRow(c,qb(c))).join("")}</div>`:""):`<div class="card">${grupos||`<p class="mut">Aún no hay ejercicios aquí para ${lugar==="gym"?"gimnasio":"casa"}.</p>`}</div>`}
+<p class="mut" style="margin:10px 0">${M==="prof"?"Tienes una revisión vigente de tu profesional: en Hoy solo sale lo autorizado. Lo que agregues queda <b>pendiente</b> hasta que lo marque en Catálogo.":M==="vencida"?"La revisión de tu profesional no está vigente o está incompleta: <b>Hoy no muestra ejercicios</b> hasta tener una revisión válida.":"Lo que agregues aparece en Hoy como parte de lo que haces. Cuando tu profesional revise, solo quedará lo que autorice."} Toca <b>Opciones</b> para ordenar, poner una nota fija o quitar. Quitar lo saca de toda tu rutina.</p>
+${miSemana()}
+${editP?rutForm(structuredClone(Object.assign({},editP,rutEdit===editP.id&&rutForm._d?rutForm._d:{}))):""}
+${M==="vencida"?(guardados.length?`<div class="card"><h3 class="rh">Guardados · revisión no vigente</h3>${guardados.map(c=>rutRow(c,qb(c))).join("")}</div>`:""):`<div class="card">${grupos||`<p class="mut">Aún no hay ejercicios aquí para ${lugar==="gym"?"gimnasio":"casa"}.</p>`}${M==="prof"&&S.ficha&&((S.ficha.A||[]).length||(S.ficha.B||[]).length)?`<p class="mut sm" style="margin:8px 0 0">Con ficha A/B, el bloque principal sigue el orden de tu profesional.</p>`:""}</div>`}
 ${pend.length?`<div class="card"><h3 class="rh">Pendientes de tu profesional</h3>${pend.map(c=>rutRow(c,`<button data-rqp="${c.id}" aria-label="Quitar ${esc(c.n)}">Quitar</button>`)).join("")}</div>`:""}
-${M==="vencida"?"":`<div class="card"><h3 class="rh">Agregar del catálogo</h3><label for="rutQ">Buscar ejercicio</label><input id="rutQ" type="search" autocomplete="off" placeholder="Ej. remo, plancha, polea..." value="${esc(rutQ)}"><div id="rutRes" aria-live="polite">${rutRes()}</div></div>
-<div class="card"><h3 class="rh">Crear ejercicio propio</h3>
-<label for="rnN">Nombre (como tú lo llamas)</label><input id="rnN" maxlength="60" value="${esc(rutNew.n)}">
-<p class="sm mut" style="margin:10px 0 6px">Parte de la sesión</p><div class="seg seg3">${Object.entries(FASE_N).map(([v,l])=>`<button data-rnf="${v}" class="${rutNew.fase===v?"on":""}" aria-pressed="${rutNew.fase===v}">${v==="ent"?"Principal":l}</button>`).join("")}</div>
-${fEnt?`<p class="sm mut" style="margin:10px 0 6px">Cómo se registra</p><div class="seg">${[["f","Series y reps"],["t","Por minutos"]].map(([v,l])=>`<button data-rnt="${v}" class="${rutNew.tipo===v?"on":""}" aria-pressed="${rutNew.tipo===v}">${l}</button>`).join("")}</div>`:`<p class="sm mut" style="margin:10px 0 0">En ${rutNew.fase==="cal"?"calentamiento":"estiramiento"} se registra por minutos.</p>`}
-<p class="sm mut" style="margin:10px 0 6px">Dónde lo haces (puedes elegir los dos)</p><div class="seg">${["gym","casa"].map(v=>`<button data-rnl="${v}" class="${rutNew[v]?"on":""}" aria-pressed="${!!rutNew[v]}">${rutNew[v]?"✓ ":""}${v==="gym"?"Gimnasio":"Casa"}</button>`).join("")}</div>
-<button class="btn" id="rnAdd" style="margin-top:12px">Agregar a mi rutina</button><p class="mut sm" style="margin:6px 0 0">${R.propios.length}/60 ejercicios propios</p></div>`}
+${M==="vencida"?"":`<div class="card"><h3 class="rh">Agregar del catálogo</h3><div class="chips" role="group" aria-label="Grupo muscular"><button data-rg="" class="${rutG?"":"on"}" aria-pressed="${!rutG}">Todos</button>${gs.map(g=>`<button data-rg="${esc(g)}" class="${rutG===g?"on":""}" aria-pressed="${rutG===g}">${esc(g)}</button>`).join("")}</div>
+<label for="rutQ" style="margin-top:8px">Buscar ejercicio</label><input id="rutQ" type="search" autocomplete="off" placeholder="Ej. remo, plancha, polea..." value="${esc(rutQ)}"><div id="rutRes" aria-live="polite">${rutRes()}</div></div>
+${editP?"":rutForm(null)}`}
 ${quitados.length?`<details class="card"><summary><b>Quitados (${quitados.length})</b></summary>${quitados.map(c=>rutRow(c,`<button data-rr="${c.id}" aria-label="Regresar ${esc(c.n)} a tu rutina">Regresar</button>`)).join("")}</details>`:""}`}
 /* cambia la rutina en una copia: si no se guarda, nada cambia */
-function rutDo(fn,msg){const prev=structuredClone(RU());if(!S.rut)S.rut={add:[],quita:[],propios:[]};const m=fn(S.rut);if(m===false){S.rut=prev;return}
+function rutDo(fn,msg){const prev=structuredClone(RU());const m=fn(S.rut);if(m===false){S.rut=prev;return}
 syncPropios(S.rut.propios);if(save()){ui("sel");toast(typeof m==="string"?m:msg);render(false,true)}else{S.rut=prev;syncPropios(S.rut.propios);render(false,true)}}
 function xState(){if(!run)return "listo";if(run._av)return "cuida";if(run.blocked)return "sienta";if(run.tope&&run.fase!=="est")return "sienta";if(run.fase==="est")return "estira";if(run.fase==="cal")return "trota";if(restEnd)return (restEnd-Date.now())<=3500?"alerta":"descansa";return "listo"}
 function xSet(st){document.querySelectorAll(".wo .wo-id .xolo,.ft .xolo").forEach(x=>{["listo","descansa","alerta","cuida","sienta","trota","estira","entra"].forEach(c=>x.classList.remove(c));x.classList.add(st)})}
@@ -1090,13 +1123,13 @@ const condB=it.cond?`<div class="condb"><b>Condición de tu profesional:</b> ${e
 const demo=it.demo?`<a class="how" href="${esc(it.demo)}" target="_blank" rel="noopener noreferrer">Ver demostración aprobada ↗</a>`:"";
 const puestoKick=it.puesto?` · ${esc(it.puesto)}${it.esSub?" (sustituto)":""}`:"";
 const lastTxt=(it.lastRef&&(it.lastRef.kg||it.lastRef.reps))?`<p class="mut sm" style="margin:6px 0 0">Última vez (${esc(it.lastRef.f)}): ${it.lastRef.kg?`${esc(it.lastRef.kg)} kg`:""}${it.lastRef.kg&&it.lastRef.reps?" × ":""}${it.lastRef.reps?`${esc(it.lastRef.reps)} reps`:""}${it.lastRef.rpe?` · esfuerzo ${esc(it.lastRef.rpe)}`:""}</p>`:"";
-if(it.lock){body=`<div class="card guide"><div class="kick">${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2><p class="warnt">Esta actividad ya no está vigente con la revisión actual. Se conserva lo que anotaste; no se pueden agregar series.</p></div>`}
-else if(it.tipo==="t"||run.fase!=="ent"){body=`<div class="card guide"><div class="kick">${FASES.find(f=>f[0]===run.fase)[1]} · ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${it.auth?`<span class="tag ok">autorizado</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${demo}
+if(it.lock){body=`<div class="card guide"><div class="kick">${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}<p class="warnt">Esta actividad ya no está vigente con la revisión actual. Se conserva lo que anotaste; no se pueden agregar series.</p></div>`}
+else if(it.tipo==="t"||run.fase!=="ent"){body=`<div class="card guide"><div class="kick">${FASES.find(f=>f[0]===run.fase)[1]} · ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}${it.auth?`<span class="tag ok">autorizado</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${demo}
 <div class="grid" style="margin-top:10px"><div><label for="f_min">Minutos hechos</label><input id="f_min" inputmode="decimal" value="${esc(it.min)}"></div><div style="display:flex;align-items:flex-end">${it.minPlan?`<button data-rest="${it.minPlan*60}" data-lab="${esc(it.n.slice(0,22))}" style="width:100%">${ic("timer")} Cronómetro ${it.minPlan} min</button>`:""}</div></div></div>`}
 else{const h=it.sets.length,n=+it.series||0,key=run.fase+run.p+"-"+h,pop=run._k!==key;run._k=key;
 const rpeBtns=Array.from({length:10},(_,k)=>{const v=String(k+1);return `<button type="button" data-rpe="${v}" class="${String(it.rpe)===v?"on":""}" aria-pressed="${String(it.rpe)===v}">${v}</button>`}).join("");
 const chips=h?`<div class="chips">${it.sets.map((x,k)=>`<span class="tag">${k+1}) ${x.kg||0} kg × ${x.reps||"?"}${x.rpe?` · RPE ${x.rpe}`:""}</span>`).join("")}<button type="button" id="undo" style="min-height:44px;padding:0 10px;font-size:13px" aria-label="Quitar última serie">${ic("undo",15)} Quitar última</button></div>`:"";
-body=`<div class="card guide"><div class="kick">Ejercicio ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${it.auth?`<span class="tag ok">autorizado</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${lastTxt}${demo}
+body=`<div class="card guide"><div class="kick">Ejercicio ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}${it.auth?`<span class="tag ok">autorizado</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${lastTxt}${demo}
 ${n?`<div class="setbig${pop?" pop":""}">${h>=n?`<b class="okc">${ic("check",44)}</b><span>${n} de ${n} series</span>`:`<b>Serie ${h+1}</b><span>de ${n}</span>`}</div>`:`<p style="margin:10px 0 4px"><b>¿Cuántas series harás?</b></p><div class="seg">${[1,2,3,4,5].map(k=>`<button data-ns="${k}">${k}</button>`).join("")}</div>`}
 ${h<n||!n?`<div class="grid cr" style="margin-top:8px"><div><label for="f_kg">Carga (kg)</label><div class="step"><button data-st="kg|-2.5" aria-label="Menos 2.5 kilos">${ic("minus")}</button><input id="f_kg" inputmode="decimal" autocomplete="off" value="${esc(it.kg)}"><button data-st="kg|2.5" aria-label="Más 2.5 kilos">${ic("plus")}</button></div></div><div><label for="f_reps">Repeticiones</label><div class="step"><button data-st="reps|-1" aria-label="Menos una repetición">${ic("minus")}</button><input id="f_reps" inputmode="numeric" value="${esc(it.reps)}"><button data-st="reps|1" aria-label="Más una repetición">${ic("plus")}</button></div></div><div style="grid-column:1/-1"><label>Esfuerzo de esta serie (1–10)</label><div class="rpe-grid" role="group" aria-label="Esfuerzo 1 a 10">${rpeBtns}</div><div class="rpe-scale"><span>1 Suave</span><span>5 Moderado</span><span>10 Máximo</span></div><div class="rpe" id="rpeT">${esc(RPE[it.rpe]||"")}</div></div></div>`:""}
 ${chips}</div>`}
@@ -1200,15 +1233,29 @@ if(id==="copySes")return copyText(JSON.stringify(window.__pend),"Sesión copiada
 if(id==="go")return startSession();
 if(id==="resume"){xpReset();run=revalidate(structuredClone(S.draft));openLayer("wo");const rl=run.reloj;if(!run.blocked&&rl&&rl.fin>Date.now()&&!run.tope){const c=cur();startRest((rl.fin-Date.now())/1000,rl.lab,rl.next,true,c?c.cond:"",rl.timer);restDur=rl.dur}else delete run.reloj;renderRun();if(!run.blocked){wake(true);saveDraft()}return}
 if(id==="dropDraft"){if(!confirm("¿Descartar la sesión pendiente y lo que anotaste en ella?"))return;const o=S.draft;S.draft=null;if(!save())S.draft=o;return render(false,true)}
-if(d.rq)return rutDo(R=>{if(!R.quita.includes(d.rq))R.quita.push(d.rq)},"Quitado de toda tu rutina");
+if(d.ro!==undefined){rutOpen=rutOpen===d.ro?"":d.ro;ui("tap");return render(false,true)}
+if(d.rmv)return rutDo(R=>{const [f,cid,dir]=d.rmv.split("|");const L=CAT.filter(c=>enLugar(c)&&rutOk(c)&&!R.quita.includes(c.id)&&c.fase.split("|").includes(f)).sort(porOrden).map(c=>c.id);const i=L.indexOf(cid),j=i+(+dir);if(i<0||j<0||j>=L.length)return false;[L[i],L[j]]=[L[j],L[i]];R.orden=L.concat(R.orden.filter(x=>!L.includes(x)))},"Orden guardado");
+if(d.rnota){const v=(($("nt_"+d.rnota)||{}).value||"").trim().slice(0,140);return rutDo(R=>{if(v)R.notas[d.rnota]=v;else delete R.notas[d.rnota]},v?"Nota guardada":"Nota borrada")}
+if(d.rg!==undefined){rutG=rutG===d.rg?"":d.rg;ui("sel");return render(false,true)}
+if(d.rq)return rutDo(R=>{if(!R.quita.includes(d.rq))R.quita.push(d.rq);rutOpen=""},"Quitado de toda tu rutina");
 if(d.rqp)return rutDo(R=>{R.add=R.add.filter(x=>x!==d.rqp);if(!R.quita.includes(d.rqp))R.quita.push(d.rqp)},"Quitado");
 if(d.rr)return rutDo(R=>{R.quita=R.quita.filter(x=>x!==d.rr);const c=BYID[d.rr];if(c&&!rutOk(c)){if(!c.prov&&!c.propio&&!R.add.includes(c.id))R.add.push(c.id);return modo()==="prof"?"Regresó: pendiente de tu profesional":modo()==="vencida"?"Regresó a guardados: Hoy espera una revisión válida":"Regresó a tu rutina"}},"Regresó a tu rutina");
 if(d.ra)return rutDo(R=>{if(!R.add.includes(d.ra))R.add.push(d.ra);R.quita=R.quita.filter(x=>x!==d.ra);rutQ=""},modo()==="prof"?"Agregado: pendiente de tu profesional":"Agregado a tu rutina");
 if(d.rnt){rutNew.tipo=d.rnt;rutNew.n=($("rnN")||{}).value||rutNew.n;ui("sel");return render(false,true)}
 if(d.rnf){rutNew.fase=d.rnf;rutNew.n=($("rnN")||{}).value||rutNew.n;ui("sel");return render(false,true)}
 if(d.rnl){rutNew.tocoL=true;rutNew[d.rnl]=!rutNew[d.rnl];rutNew.n=($("rnN")||{}).value||rutNew.n;ui("sel");return render(false,true)}
+if(d.red){rutEdit=d.red;rutForm._d=null;rutOpen="";ui("tap");render(false,true);const c=$("rutEditCard");if(c)c.scrollIntoView({block:"start"});return}
+if(d.ref||d.ret||d.rel){const p=RU().propios.find(x=>x.id===rutEdit);if(!p)return;const D=rutForm._d||(rutForm._d={n:p.n,tipo:p.tipo,fase:p.fase,gym:p.gym,casa:p.casa});D.n=($("reN")||{}).value||D.n;if(d.ref)D.fase=d.ref;if(d.ret)D.tipo=d.ret;if(d.rel)D[d.rel]=!D[d.rel];ui("sel");return render(false,true)}
+if(id==="reCancel"){rutEdit="";rutForm._d=null;return render(false,true)}
+if(id==="reSave"){const p=RU().propios.find(x=>x.id===rutEdit);if(!p)return;const D=Object.assign({n:p.n,tipo:p.tipo,fase:p.fase,gym:p.gym,casa:p.casa},rutForm._d||{});D.n=(($("reN")||{}).value||"").trim().slice(0,60);
+if(!D.n)return toast("Escribe el nombre del ejercicio",1);if(!D.gym&&!D.casa)return toast("Elige gimnasio, casa o los dos",1);if(CAT.some(c=>c.id!==p.id&&normT(c.n)===normT(D.n)))return toast("Ya existe otro con ese nombre",1);
+if(run&&run.items.some(i=>i.id===p.id))return toast("Termina la sesión en curso antes de editarlo",1);
+return rutDo(R=>{const q=R.propios.find(x=>x.id===p.id);Object.assign(q,{n:D.n,fase:D.fase,tipo:D.fase==="ent"?D.tipo:"t",gym:D.gym,casa:D.casa});rutEdit="";rutForm._d=null},"Cambios guardados")}
+if(id==="reDel"){const p=RU().propios.find(x=>x.id===rutEdit);if(!p)return;if((S.draft&&S.draft.items&&S.draft.items.some(i=>i.id===p.id))||(run&&run.items.some(i=>i.id===p.id)))return toast("Está en una sesión pendiente: termínala o descártala primero",1);
+if(!confirm(`¿Borrar "${p.n}"? Tus registros anteriores se conservan.`))return;
+return rutDo(R=>{R.propios=R.propios.filter(x=>x.id!==p.id);["add","quita","orden"].forEach(k=>R[k]=R[k].filter(x=>x!==p.id));delete R.notas[p.id];delete S.auth[p.id];Object.keys(S.sel).forEach(k=>{if(k.endsWith(p.id))delete S.sel[k]});rutEdit="";rutForm._d=null},"Ejercicio borrado")}
 if(id==="rnAdd"){const n=(($("rnN")||{}).value||"").trim().slice(0,60);if(!n){return toast("Escribe el nombre del ejercicio",1)}if(!rutNew.gym&&!rutNew.casa){return toast("Elige gimnasio, casa o los dos",1)}
-if(RU().propios.length>=60)return toast("Llegaste a 60 ejercicios propios. Quita alguno que ya no uses.",1);
+if(RU().propios.length>=60)return toast("Llegaste a 60 ejercicios propios. Borra alguno que ya no uses.",1);
 if(CAT.some(c=>normT(c.n)===normT(n)))return toast("Ya existe uno con ese nombre: búscalo arriba",1);
 const p={id:"u_"+Date.now().toString(36),n,g:"Mis ejercicios",casa:rutNew.casa,gym:rutNew.gym,rep:"agregado por ti",prov:false,propio:true,tipo:rutNew.fase==="ent"?rutNew.tipo:"t",fase:rutNew.fase};
 const donde=p.gym&&p.casa?"gimnasio y casa":p.gym?"gimnasio":"casa";
@@ -1261,6 +1308,7 @@ document.addEventListener("input",e=>{
   const t=e.target,d=t.dataset;
   if(t.id==="rutQ"){rutQ=t.value;const r=$("rutRes");if(r)r.innerHTML=rutRes();return}
 if(t.id==="rnN"){rutNew.n=t.value;return}
+if(t.id==="reN"){(rutForm._d||(rutForm._d={}));rutForm._d.n=t.value;return}
 if(t.id==="catSearch"){catQ=t.value;const pos=t.selectionStart;render(false,true);const el=$("catSearch");if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}return}
   if(d.af){const a=S.auth[d.id];if(!a)return;clearTimeout(debT);debT=setTimeout(()=>{a[d.af]=d.af==="desc"?num(t.value,"",10,600):d.af==="demo"?(/^https:\/\//.test(t.value.trim())?t.value.trim():""):t.value.trim();save(true)},400)}
   if(d.fp){const [ab,ix,k]=d.fp.split("|");const rows=(S.ficha[ab]||[]).filter(p=>p.rev===S.prof.fecha);const p=rows[+ix];if(!p)return;clearTimeout(debT);debT=setTimeout(()=>{p[k]=k==="desc"?num(t.value,"",10,600):t.value.trim();save(true)},400)}
