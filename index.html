@@ -524,7 +524,7 @@ const diaTema=()=>{const e=diaElegido();return e===null?new Date().getDay():e};
 const theme=()=>THEMES[diaTema()];
 const RPE={1:"Muy suave, casi reposo",2:"Suave, respiración fácil",3:"Ligero, cómodo",4:"Moderado-bajo, plática fluida",5:"Constante, aún conversas",6:"Firme: quedan unas 4 reps en reserva",7:"Quedan unas 3 reps en reserva",8:"Exigente: quedan unas 2 reps",9:"Muy pesado: queda 1 rep",10:"Máximo / fallo"};
 const KEY="xolo-app-v1";
-const blank={v:17,rut:{orden:[],notas:{},add:[],quita:[],propios:[]},preg:{sup:"",nom:"",nomTxt:"",incl:"",otro:"",f:"",vista:false},ses:[],peso:[],auth:{},ficha:{A:[],B:[],dias:["","","","","","",""]},prof:{nombre:"",fecha:"",vig:"",molestia:""},cfg:{masc:true,nombre:"Xolo",calDentro:true,tope:40,reporte:false,sonido:true,descanso:90,vol:"medio",cuenta:true,sobre:false,tema:"dark"},sel:{},enviados:{},draft:null};
+const blank={v:17,plan:{on:false,ini:"",added:[]},rut:{orden:[],notas:{},add:[],quita:[],propios:[]},preg:{sup:"",nom:"",nomTxt:"",incl:"",otro:"",f:"",vista:false},ses:[],peso:[],auth:{},ficha:{A:[],B:[],dias:["","","","","","",""]},prof:{nombre:"",fecha:"",vig:"",molestia:""},cfg:{masc:true,nombre:"Xolo",calDentro:true,tope:40,reporte:false,sonido:true,descanso:90,vol:"medio",cuenta:true,sobre:false,tema:"dark"},sel:{},enviados:{},draft:null};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const num=(v,d,min,max)=>{const n=parseFloat(String(v??"").replace(",","."));return Number.isFinite(n)&&n>=min&&n<=max?n:d};
@@ -532,6 +532,43 @@ const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%6
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const daysUntil=iso=>{if(!iso)return null;const [y,m,d]=iso.split("-").map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,d)-t)/86400000)};
 const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+CAT.push(...[{"id": "v_pl01", "old": null, "g": "Plan propuesto", "n": "Pase de pecho con balón medicinal contra la pared", "casa": false, "gym": true, "rep": "", "prov": false, "tipo": "f", "fase": "ent"}, {"id": "v_pl02", "old": null, "g": "Plan propuesto", "n": "Lagartija inclinada rápida (manos en superficie firme)", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "f", "fase": "ent"}, {"id": "v_pl04", "old": null, "g": "Plan propuesto", "n": "Circuito A: trineo 15–20 m (minuto impar) y SkiErg 30 s (minuto par)", "casa": false, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "ent"}, {"id": "v_pl05", "old": null, "g": "Plan propuesto", "n": "Circuito A en casa: caminata lateral con banda y cargar peso caminando", "casa": true, "gym": false, "rep": "", "prov": false, "tipo": "t", "fase": "ent"}, {"id": "v_pl06", "old": null, "g": "Plan propuesto", "n": "Circuito B: 1 min ágil y 1 min cómodo en bici o SkiErg", "casa": false, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "ent"}, {"id": "v_pl07", "old": null, "g": "Plan propuesto", "n": "Circuito B en casa: 1 min de marcha rápida y 1 min cómodo", "casa": true, "gym": false, "rep": "", "prov": false, "tipo": "t", "fase": "ent"}, {"id": "v_pl09", "old": null, "g": "Plan propuesto", "n": "Press de hombro con banda, de pie", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "f", "fase": "ent"}, {"id": "v_pl10", "old": null, "g": "Plan propuesto", "n": "Jalón con banda anclada arriba", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "f", "fase": "ent"}, {"id": "v_pl11", "old": null, "g": "Plan propuesto", "n": "Patada atrás con banda, de pie con apoyo", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "f", "fase": "ent"}, {"id": "v_pl12", "old": null, "g": "Plan propuesto", "n": "Marcha en el lugar subiendo rodillas", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "cal"}, {"id": "v_pl13", "old": null, "g": "Plan propuesto", "n": "Activación: caminata lateral con banda y abducción de pie (10 por lado)", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "cal"}, {"id": "v_pl14", "old": null, "g": "Plan propuesto", "n": "Movilidad A: sentadilla profunda con pausa ×5 y rotación de espalda ×5 por lado", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "cal"}, {"id": "v_pl15", "old": null, "g": "Plan propuesto", "n": "Movilidad B: círculos lentos de cadera en la pared ×5 y rotación de espalda ×5 por lado", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "cal"}, {"id": "v_pl16", "old": null, "g": "Plan propuesto", "n": "Dorsal, con las manos en una mesa y la cadera hacia atrás", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "est"}, {"id": "v_pl17", "old": null, "g": "Plan propuesto", "n": "Respiración lenta boca arriba", "casa": true, "gym": true, "rep": "", "prov": false, "tipo": "t", "fase": "est"}]);
+/* ---------- plan propuesto v2 (Rutina integral): solo se usa en modo provisional ---------- */
+const PLAN={v:"2",nombre:"Rutina integral v2",
+A:[
+{f:"cal",p:"Elevar el pulso",gym:"v_e5b37e25",casa:"v_pl12",d:"3 min"},
+{f:"cal",p:"Activar",gym:"v_pl13",casa:"v_pl13",d:"2 min"},
+{f:"cal",p:"Movilizar y potenciar",gym:"v_pl14",casa:"v_pl14",d:"2 min",g:"Termina con 2 series ligeras y rápidas del primer ejercicio."},
+{f:"ent",p:"Potencia",gym:"v_pl01",casa:"v_pl02",s:3,r:"3",pot:1,desc:60,g:"Lo más rápido posible. Termina la serie cuando baje la velocidad."},
+{f:"ent",p:"Superserie 1 · A1",gym:"v_062ec996",casa:"v_f97b9026",s:3,r:"8–12",maq:1,desc:20,g:"Prensa: tope tu peso corporal, siempre con las dos piernas. Al llegar al tope sube repeticiones o control."},
+{f:"ent",p:"Superserie 1 · A2",gym:"v_c4960892",casa:"v_0ec80ff5",s:3,r:"8–12",maq:1,desc:75},
+{f:"ent",p:"Superserie 2 · B1",gym:"v_b7fa242e",casa:"v_9b4727ab",s:3,r:"8–12",maq:1,desc:20},
+{f:"ent",p:"Superserie 2 · B2",gym:"v_50709aa5",casa:"v_50709aa5",s:2,r:"8–10 por pierna",desc:75,g:"Escalón fijo y apoyo de mano. Baja en 2–3 s sin dejarte caer."},
+{f:"ent",p:"Tronco",gym:"v_3d46086f",casa:"v_3d46086f",s:2,r:"10 por lado",desc:45},
+{f:"ent",p:"Resistencia",gym:"v_pl04",casa:"v_pl05",d:"8 min",g:"Fuerte pero sostenible. Al minuto 40 terminas, aunque falte."},
+{f:"est",p:"Estiramiento",gym:"v_6fc970aa",casa:"v_6fc970aa",d:"2×30 s por lado"},
+{f:"est",p:"Estiramiento",gym:"v_e8df3cbc",casa:"v_e8df3cbc",d:"2×30 s por lado"},
+{f:"est",p:"Estiramiento",gym:"v_e416520b",casa:"v_e416520b",d:"2×30 s por lado"},
+{f:"est",p:"Respiración",gym:"v_pl17",casa:"v_pl17",d:"1 min"}],
+B:[
+{f:"cal",p:"Elevar el pulso",gym:"v_e5b37e25",casa:"v_pl12",d:"3 min"},
+{f:"cal",p:"Activar",gym:"v_pl13",casa:"v_pl13",d:"2 min"},
+{f:"cal",p:"Movilizar y potenciar",gym:"v_pl15",casa:"v_pl15",d:"2 min",g:"Rango cómodo, sin balanceos. Termina con 2 series ligeras del primer ejercicio."},
+{f:"ent",p:"Potencia",gym:"v_pl01",casa:"v_pl02",s:3,r:"3",pot:1,desc:60,g:"Empuje rápido de trineo solo si tu profesional lo autoriza."},
+{f:"ent",p:"Superserie 1 · A1",gym:"v_42ad538e",casa:"v_b693b0fe",s:3,r:"8–12",maq:1,desc:20,g:"Almohadilla que no presione la zona operada. Sube hasta la cadera neutra."},
+{f:"ent",p:"Superserie 1 · A2",gym:"v_f11810aa",casa:"v_pl10",s:3,r:"8–12",maq:1,desc:75},
+{f:"ent",p:"Superserie 2 · B1",gym:"v_8c2b3b04",casa:"v_30c23756",s:2,r:"10–12",maq:1,desc:20,g:"Isquiotibiales: reemplaza al peso muerto."},
+{f:"ent",p:"Superserie 2 · B2",gym:"v_6f35d73a",casa:"v_pl09",s:2,r:"8–12",maq:1,desc:75},
+{f:"ent",p:"Superserie 3 · C1",gym:"v_7bef846c",casa:"v_d0474edf",s:2,r:"12–15",opc:1,desc:20,g:"Solo si el reloj marca menos de 28 min."},
+{f:"ent",p:"Superserie 3 · C2",gym:"v_3bcfa1af",casa:"v_pl11",s:2,r:"12–15 por pierna",opc:1,desc:60},
+{f:"ent",p:"Tronco",gym:"v_75880443",casa:"v_75880443",s:2,r:"6 por lado",desc:45},
+{f:"ent",p:"Resistencia",gym:"v_pl06",casa:"v_pl07",d:"8 min",g:"4 veces 1 min ágil y 1 min cómodo. Bici con asiento a altura normal o alta."},
+{f:"est",p:"Estiramiento",gym:"v_bfe586fc",casa:"v_bfe586fc",d:"2×30 s por lado",g:"Sin empujar la rodilla. Si molesta, hazlo sentado en silla."},
+{f:"est",p:"Estiramiento",gym:"v_a064ec85",casa:"v_a064ec85",d:"2×30 s"},
+{f:"est",p:"Estiramiento",gym:"v_pl16",casa:"v_pl16",d:"2×30 s"},
+{f:"est",p:"Estiramiento",gym:"v_20b8c3cd",casa:"v_20b8c3cd",d:"2×30 s",g:"Sin forzar."},
+{f:"est",p:"Respiración",gym:"v_pl17",casa:"v_pl17",d:"1 min"}]};
+const PLAN_IDS=new Set(["A","B"].flatMap(k=>PLAN[k].flatMap(x=>[x.gym,x.casa])));
 const BYID=Object.fromEntries(CAT.map(c=>[c.id,c])),OLD=Object.fromEntries(CAT.filter(c=>c.old).map(c=>[c.old,c.id]));
 const BASE_N=CAT.length;
 function syncPropios(list){CAT.length=BASE_N;Object.keys(BYID).forEach(k=>{if(k.startsWith("u_"))delete BYID[k]});(list||[]).forEach(p=>{if(!BYID[p.id]){CAT.push(p);BYID[p.id]=p}})}
@@ -551,7 +588,7 @@ function clean(o){
     if(!s||!Number.isFinite(+s.ini)||!Array.isArray(s.items))throw new Error("sesión incompleta");
     return{
       ini:+s.ini,lugar:s.lugar==="casa"?"casa":"gym",sem:["v","a","r"].includes(s.sem)?s.sem:null,
-      dur:num(s.dur,0,0,86400),tema:String(s.tema||"").slice(0,80),
+      dur:num(s.dur,0,0,86400),tema:String(s.tema||"").slice(0,80),ab:["A","B"].includes(s.ab)?s.ab:"",plan:!!s.plan,
       items:s.items.map(i=>{
         if(!i||typeof i.n!=="string")throw new Error("ejercicio inválido");
         const sets=Array.isArray(i.sets)?i.sets.map(x=>({kg:num(x.kg,"",0,999),reps:num(x.reps,"",0,999),rpe:num(x.rpe,"",1,10),min:num(x.min,"",0,600)})):[];
@@ -592,6 +629,7 @@ function clean(o){
   }
   r.enviados=o.enviados&&typeof o.enviados==="object"?Object.fromEntries(Object.entries(o.enviados).filter(([k])=>/^\d{4}-\d{2}$/.test(k))):{};
   const pq=o.preg&&typeof o.preg==="object"?o.preg:{};r.preg={sup:String(pq.sup||"").slice(0,600),nom:["","si","no"].includes(pq.nom)?pq.nom:"",nomTxt:String(pq.nomTxt||"").slice(0,300),incl:["","si","no"].includes(pq.incl)?pq.incl:"",otro:String(pq.otro||"").slice(0,600),f:String(pq.f||"").slice(0,10),vista:!!pq.vista};
+  const pl=o.plan&&typeof o.plan==="object"?o.plan:{};r.plan={on:!!pl.on,ini:/^\d{4}-\d{2}-\d{2}$/.test(pl.ini||"")?pl.ini:"",added:ids(pl.added).filter(x=>PLAN_IDS.has(x))};if(r.plan.on&&!r.plan.ini)r.plan.ini=todayStr();
   r.draft=validarBorrador(o.draft,known);
   return r;
 }
@@ -612,7 +650,7 @@ function save(flashPill){
   }catch(e){storeOK=false;toast("No se pudo guardar en este teléfono");return false}
 }
 const OPEN=new Set();
-let tab="hoy",lugar="gym",sem=null,run=null,tick=null,restEnd=0,restIsTimer=false,lastSerie=0,sesAB="A",progEx="",catQ="",catFilt="all",skipPuesto=new Set();
+let planAbManual=false,tab="hoy",lugar="gym",sem=null,run=null,tick=null,restEnd=0,restIsTimer=false,lastSerie=0,sesAB="A",progEx="",catQ="",catFilt="all",skipPuesto=new Set();
 try{lugar=localStorage.getItem("xolo-lugar")==="casa"?"casa":"gym"}catch(e){}
 try{sesAB=localStorage.getItem("xolo-ab")==="B"?"B":"A"}catch(e){}
 const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
@@ -653,6 +691,17 @@ function puestosActivos(ab){
   }).filter(Boolean);
 }
 
+
+const usaPlan=()=>modo()==="prov"&&!!(S.plan&&S.plan.on);
+function planSem(){const i=S.plan&&S.plan.ini;if(!i)return 1;const d=Math.round((new Date(todayStr()+"T12:00")-new Date(i+"T12:00"))/864e5);return Math.max(1,Math.floor(d/7)+1)}
+function planDosis(x,sem){if(x.d)return x.d;if(x.pot)return `${sem<=2||sem===8?2:x.s}×${x.r} · explosivo`;let s=x.s,res;
+if(sem<=2){s=Math.min(s,2);res="reserva 3"}else if(sem<=4)res="reserva 2";else if(sem===8){s=Math.ceil(s/2);res="reserva 3–4 · semana ligera"}else res="reserva 1–2";return `${s}×${x.r} · ${res}`}
+function planGuia(x,sem){let g=x.g||"";if(sem===7&&x.maq&&lugar==="gym")g=(g?g+" ":"")+"Semana 7: si la cadera respondió bien, la última serie puede ir a reserva 0–1.";return g}
+function planPuestos(ab){if(!usaPlan())return[];const sem=planSem(),R=RU();return PLAN[ab].map((x,idx)=>{const c=BYID[lugar==="casa"?x.casa:x.gym];if(!c||!enLugar(c)||R.quita.includes(c.id))return null;return{key:`P${ab}-${idx}`,puesto:x.p,c,fase:x.f,opc:!!x.opc,dosis:planDosis(x,sem),guia:planGuia(x,sem),desc:x.desc||0}}).filter(Boolean)}
+const planOn=p=>{const k=lugar+"-"+p.key;return p.opc?skipPuesto.has(k):!skipPuesto.has(k)};
+function planSugerida(){const u=[...S.ses].reverse().find(s=>s.plan&&s.ab);return u?(u.ab==="A"?"B":"A"):"A"}
+function planTexto(){const L=[`${PLAN.nombre} · propuesta de Ángel, sin validar`,"Tiene la cadera operada: confirmar ejercicios, rangos y cargas.",""];["A","B"].forEach(ab=>{L.push(`Sesión ${ab}`);PLAN[ab].forEach(x=>{const g=BYID[x.gym],c=BYID[x.casa];L.push(`• [${FASE_N[x.f]}] ${x.p}: ${g?g.n:"—"}${c&&c!==g?` (casa: ${c.n})`:""} — ${planDosis(x,3)}${x.opc?" · opcional":""}${x.g?` · ${x.g}`:""}`)});L.push("")});
+L.push("Semanas 1–2: 2 series con reserva 3. 3–4: tercera serie, reserva 2. 5–6: doble progresión. 7: opcional reserva 0–1 en la última serie de una máquina. 8: semana ligera.");L.push("Tope de 40 min para calentamiento y bloque principal; el estiramiento va aparte.");return L.join("\n")}
 const toast=(t,err)=>{if(err){try{ui("err");hap("err")}catch(e){}}const d=document.createElement("div");d.className="toast"+(err?" err":"");d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)};
 let TH=theme(),hoyVisible=todayStr();document.documentElement.style.setProperty("--acc",TH.acc);
 
@@ -756,8 +805,8 @@ function bienvenida(){const P=S.preg||{};const ch=(name,v,lab)=>`<button type="b
 const w=document.createElement("div");w.id="bv";w.className="bv";w.setAttribute("role","dialog");w.setAttribute("aria-label","Bienvenida");
 w.innerHTML=`<div class="bv-in"><div class="kick">Bienvenido</div><h1>Tu app de entrenamiento</h1>
 <details class="card" open><summary><b>1 · Instálala en tu iPhone</b></summary><ol><li>Ábrela en <b>Safari</b>.</li><li>Toca <b>Compartir</b> (cuadro con flecha) → <b>Agregar a inicio</b>.</li><li>Desde hoy ábrela <b>siempre desde el ícono</b>: ahí se guardan tus registros.</li><li>Tus datos se quedan solo en tu teléfono. En Ajustes → <b>Respaldo</b> guarda una copia en iCloud de vez en cuando.</li></ol></details>
-<details class="card"><summary><b>2 · Cómo se usa</b></summary><ul><li><b>Hoy:</b> elige gimnasio o casa, marca los ejercicios y toca <b>Empezar sesión</b>.</li><li><b>Rutina:</b> agrega o quita ejercicios, o crea los tuyos.</li><li><b>Sesión:</b> te guía ejercicio por ejercicio. Anota carga y repeticiones y toca <b>Terminé la serie</b>; el descanso corre solo.</li><li><b>Tope de 40 min</b> para calentar y el bloque principal; el estiramiento va aparte.</li><li><b>Progreso:</b> tus cargas, series por semana y peso.</li><li>La fila de días te deja ver la historia de cualquier día.</li></ul></details>
-<details class="card"><summary><b>3 · Si sientes molestia</b></summary><p>Toca <b>Avisar molestia o malestar</b>. La app la anota y te muestra la indicación de tu profesional. La app no receta ejercicios ni cargas: solo registra lo que tu profesional autorizó.</p></details>
+<details class="card"><summary><b>2 · Cómo se usa</b></summary><ul><li><b>Hoy:</b> elige gimnasio o casa, marca los ejercicios y toca <b>Empezar sesión</b>.</li><li><b>Rutina:</b> activa el <b>plan propuesto</b> (Sesión A y B alternadas) o agrega, quita y crea tus ejercicios.</li><li><b>Sesión:</b> te guía ejercicio por ejercicio. Anota carga y repeticiones y toca <b>Terminé la serie</b>; el descanso corre solo.</li><li><b>Tope de 40 min</b> para calentar y el bloque principal; el estiramiento va aparte.</li><li><b>Progreso:</b> tus cargas, series por semana y peso.</li><li>La fila de días te deja ver la historia de cualquier día.</li></ul></details>
+<details class="card"><summary><b>3 · Si sientes molestia</b></summary><p>Toca <b>Avisar molestia o malestar</b>. La app la anota y te muestra la indicación de tu profesional. La app no receta cargas. El plan propuesto sugiere ejercicios, series y repeticiones; cuando tu profesional revise, solo queda lo que autorice.</p></details>
 <div class="card"><h3>4 · Unas preguntas</h3><p class="mut">Tus respuestas se guardan solo aquí y van en tu reporte mensual, que tú decides enviar.</p>
 <label for="pq_sup">¿Qué ejercicios de tren superior haces? (nombre, máquina o peso, series)</label><textarea id="pq_sup" rows="3">${esc(P.sup||"")}</textarea>
 <p style="margin:12px 0 6px">Los ejercicios aparecen con tus palabras (Caminadora, Caminata de lado con banda, En polea con los tobillos sujetados…). ¿Te suenan bien?</p><div class="seg">${ch("nom","si","Sí")}${ch("nom","no","No")}</div>
@@ -800,6 +849,16 @@ ${edit?`<p class="mut sm" style="margin:8px 0 0">Tus registros anteriores conser
 :`<button class="btn" id="rnAdd" style="margin-top:12px">Agregar a mi rutina</button><p class="mut sm" style="margin:6px 0 0">${RU().propios.length}/60 ejercicios propios</p>`}</div>`}
 function miSemana(){const d=S.ficha&&S.ficha.dias||[];if(modo()!=="prof"||!d.some(Boolean))return"";const hoy=new Date().getDay();
 return `<div class="card"><h3 class="rh">Mi semana <span class="mut sm">según tu profesional</span></h3><div class="sem7">${[1,2,3,4,5,6,0].map(i=>`<div class="${i===hoy?"hoy":""}"><span>${DIAS_C[i]}</span><b>${d[i]?"Sesión "+d[i]:"—"}</b></div>`).join("")}</div></div>`}
+function planCard(){const M=modo(),on=!!(S.plan&&S.plan.on),sem=planSem(),R=RU();
+const qn=[...PLAN_IDS].filter(id=>R.quita.includes(id)&&BYID[id]&&enLugar(BYID[id])).length;
+const res=ab=>PLAN[ab].filter(x=>x.f==="ent").map(x=>{const c=BYID[lugar==="casa"?x.casa:x.gym];return c?`<li>${esc(x.p)}: ${esc(c.n)} <span class="mut">(${esc(planDosis(x,on?sem:3))}${x.opc?", opcional":""})</span></li>`:""}).join("");
+return `<div class="card" id="planCard"><div class="row sb"><h3 class="rh" style="margin:0">Plan propuesto · v${PLAN.v}</h3>${on?`<span class="tag ok">activo · semana ${sem>8?"8+":sem}</span>`:""}</div>
+<p class="mut" style="margin:8px 0">Rutina de cuerpo completo que preparó Ángel con respaldo científico: sesiones A y B alternadas, 3 días por semana, 40 minutos más estiramiento. Propone ejercicios, series y repeticiones; <b>las cargas las eliges tú</b>. Sobre tu cadera, la última palabra la tiene tu profesional.</p>
+${M==="prof"?`<p class="warnt">Tienes una revisión vigente: en Hoy manda la hoja de tu profesional. Copia el plan para que lo revise.</p>`:M==="vencida"?`<p class="warnt">Con la revisión no vigente o incompleta, Hoy no muestra ejercicios.</p>`:""}
+<details><summary><b>Ver sesiones</b> <span class="mut sm">(${lugar==="gym"?"gimnasio":"casa"})</span></summary><p class="sm" style="margin:8px 0 2px"><b>Sesión A</b></p><ul class="sm">${res("A")}</ul><p class="sm" style="margin:8px 0 2px"><b>Sesión B</b></p><ul class="sm">${res("B")}</ul><p class="mut sm">Semanas 1–2: 2 series con reserva 3. 3–4: tercera serie y reserva 2. 5–6: doble progresión. 7: opcional reserva 0–1 en la última serie de una máquina. 8: semana ligera. Para en ese momento ante dolor punzante, chasquido con dolor o cojera, y avisa la molestia.</p></details>
+${qn?`<p class="mut sm">${qn} ejercicio${qn>1?"s":""} del plan ${qn>1?"están":"está"} en Quitados y no ${qn>1?"aparecen":"aparece"}.</p>`:""}
+${on?`<div class="nrow" style="margin-top:8px"><button id="planReset">Volver a semana 1</button><button id="planOff" class="danger">Desactivar plan</button></div>`:M==="prov"?`<button class="btn" id="planOn" style="margin-top:8px">Activar plan propuesto</button>`:""}
+<button id="planCopia" style="width:100%;margin-top:8px">Copiar plan para tu profesional</button></div>`}
 function vRut(){const M=modo(),R=RU();if(!rutNew.tocoL){rutNew.gym=lugar==="gym";rutNew.casa=lugar==="casa"}
 const enRut=CAT.filter(c=>enLugar(c)&&rutOk(c)&&!R.quita.includes(c.id));
 const guardados=M==="vencida"?CAT.filter(c=>enLugar(c)&&enRutinaProv(c)&&!R.quita.includes(c.id)):[];
@@ -812,7 +871,7 @@ const gs=[...new Set(CAT.filter(c=>enLugar(c)&&c.g!=="Lo que reportas hacer"&&c.
 return `<h1>Mi rutina</h1>
 <div class="seg" role="group" aria-label="Lugar">${["gym","casa"].map(l=>`<button data-l="${l}" class="${lugar===l?"on":""}" aria-pressed="${lugar===l}">${l==="gym"?"Gimnasio":"Casa"}</button>`).join("")}</div>
 <p class="mut" style="margin:10px 0">${M==="prof"?"Tienes una revisión vigente de tu profesional: en Hoy solo sale lo autorizado. Lo que agregues queda <b>pendiente</b> hasta que lo marque en Catálogo.":M==="vencida"?"La revisión de tu profesional no está vigente o está incompleta: <b>Hoy no muestra ejercicios</b> hasta tener una revisión válida.":"Lo que agregues aparece en Hoy como parte de lo que haces. Cuando tu profesional revise, solo quedará lo que autorice."} Toca <b>Opciones</b> para ordenar, poner una nota fija o quitar. Quitar lo saca de toda tu rutina.</p>
-${miSemana()}
+${planCard()}${miSemana()}
 ${editP?rutForm(structuredClone(Object.assign({},editP,rutEdit===editP.id&&rutForm._d?rutForm._d:{}))):""}
 ${M==="vencida"?(guardados.length?`<div class="card"><h3 class="rh">Guardados · revisión no vigente</h3>${guardados.map(c=>rutRow(c,qb(c))).join("")}</div>`:""):`<div class="card">${grupos||`<p class="mut">Aún no hay ejercicios aquí para ${lugar==="gym"?"gimnasio":"casa"}.</p>`}${M==="prof"&&S.ficha&&((S.ficha.A||[]).length||(S.ficha.B||[]).length)?`<p class="mut sm" style="margin:8px 0 0">Con ficha A/B, el bloque principal sigue el orden de tu profesional.</p>`:""}</div>`}
 ${pend.length?`<div class="card"><h3 class="rh">Pendientes de tu profesional</h3>${pend.map(c=>rutRow(c,`<button data-rqp="${c.id}" aria-label="Quitar ${esc(c.n)}">Quitar</button>`)).join("")}</div>`:""}
@@ -873,6 +932,7 @@ ses.forEach(s=>{if(s.sem)semC[s.sem]++;s.eventos.forEach(e=>{if(e.t==="tope")top
 if(!(+it.hechas>0)&&it.estado!=="hecho")return;const e=ex[it.n]||(ex[it.n]={n:0,kg:0,rpe:[],v:0});e.n++;(it.sets||[]).forEach(x=>{if(+x.kg>e.kg)e.kg=+x.kg;if(x.rpe)e.rpe.push(+x.rpe)});e.v+=vol(it)})});
 const top=Object.entries(ex).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
 const L=[`Reporte de entrenamiento · ${MES[m-1]} ${y}`,`Sesiones: ${ses.length} (gimnasio ${ses.filter(s=>s.lugar==="gym").length}, casa ${ses.filter(s=>s.lugar==="casa").length})`,`Duración promedio: ${ses.length?fmt(ses.reduce((a,s)=>a+s.dur,0)/ses.length):"–"} (min:seg)`,`Series de fuerza hechas / planeadas: ${hech} / ${plan}${plan?` (${Math.round(hech/plan*100)}%)`:""}`,`Cómo llegó: bien ${semC.v}, regular ${semC.a}, mal ${semC.r}`];
+if(ses.some(s=>s.plan))L.push(`Plan propuesto v${PLAN.v}: ${ses.filter(s=>s.plan&&s.ab==="A").length} sesiones A y ${ses.filter(s=>s.plan&&s.ab==="B").length} sesiones B`);
 if(inc.peso)L.push(`Peso: ${pes.length?`${pes[0].kg} kg (${pes[0].f}) → ${pes[pes.length-1].kg} kg (${pes[pes.length-1].f}), ${pes.length} registros`:"sin registros"}`);
 if(inc.mol)L.push(`Molestias: ${mol.length?mol.join("; "):"ninguna registrada"}`,`Avisos de malestar en sesión: ${avisos}`);
 L.push(`Veces que llegó al tope de tiempo: ${topes}`,`No realizados: ${noh} · Sin iniciar por tiempo: ${tiempo}`,"Ejercicios realizados más frecuentes:",...(top.length?top.map(([n,e])=>`- ${n}: ${e.n} ${e.n===1?"vez":"veces"}${e.kg?`, carga máx. ${e.kg} kg`:""}${e.v?`, volumen ${Math.round(e.v)} kg`:""}${e.rpe.length?`, esfuerzo prom. ${(e.rpe.reduce((a,b)=>a+b,0)/e.rpe.length).toFixed(1)}`:""}`):["- ninguno"]));
@@ -891,11 +951,12 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
 /* ---------- vistas (4 pestañas: Hoy, Progreso, Catálogo, Ajustes) ---------- */
 const FASES=[["cal","Calentamiento"],["ent","Bloque principal"],["est","Estiramiento"]];
 const cleanRep=r=>String(r||"").replace(/^tu descripción:\s*/i,"");
-function tagsOf(c){const a=authOf(c);return (modo()==="prof"?`<span class="tag ok">autorizado</span>${a.cond?`<span class="tag cond">condición: ${esc(a.cond)}</span>`:""}${a.dosis?`<span class="tag">pauta: ${esc(a.dosis)}</span>`:""}`:(c.rep&&!c.propio?`<span class="tag rep">reportado: ${esc(cleanRep(c.rep))}</span>`:`<span class="tag rep">agregado por ti · sin revisión</span>`))}
+function tagsOf(c){const a=authOf(c);return (modo()==="prof"?`<span class="tag ok">autorizado</span>${a.cond?`<span class="tag cond">condición: ${esc(a.cond)}</span>`:""}${a.dosis?`<span class="tag">pauta: ${esc(a.dosis)}</span>`:""}`:(usaPlan()&&PLAN_IDS.has(c.id)&&!c.prov?`<span class="tag rep">plan propuesto · sin revisión</span>`:c.rep&&!c.propio?`<span class="tag rep">reportado: ${esc(cleanRep(c.rep))}</span>`:`<span class="tag rep">agregado por ti · sin revisión</span>`))}
 const ICO={"rut":"<path d=\"M4 6h11M4 12h11M4 18h7\"/><path d=\"M18 15v6M15 18h6\"/>","hoy": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>", "reg": "<path d=\"M4 18l5-6 4 3 7-9\"/><path d=\"M4 20h16\"/>", "cat": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1\"/><path d=\"M9 13l2 2 4-4\"/>", "aj": "<path d=\"M4 7h10M18 7h2M4 17h4M12 17h8\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"10\" cy=\"17\" r=\"2\"/>"};
 function nav(){$("nav").innerHTML=[["hoy","Hoy"],["rut","Rutina"],["reg","Progreso"],["cat","Catálogo"],["aj","Ajustes"]].map(([k,l])=>`<button data-t="${k}" class="${tab===k?"on":""}" ${tab===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${l}</span></button>`).join("")}
 
 function selectedCount(useFicha){
+  if(usaPlan())return planPuestos(sesAB).filter(planOn).length;
   let n=0;
   pool("cal").forEach(c=>{if(S.sel[lugar+"-cal"+c.id])n++});
   if(useFicha)n+=puestosActivos(sesAB).filter(p=>!skipPuesto.has(lugar+"-"+p.key)).length;
@@ -911,7 +972,14 @@ function vHoy(){
   let mainBlock="";
 
   if(M!=="vencida"){
-    if(useFicha){
+    if(usaPlan()){
+      if(!planAbManual)sesAB=planSugerida();
+      const P=planPuestos(sesAB),sem=planSem(),sug=planSugerida();
+      const grp=f=>{const L=P.filter(p=>p.fase===f);return L.length?`<h3 class="rh">${FASE_N[f]}${f==="est"?` <span class="mut sm">(fuera de los ${S.cfg.tope} min)</span>`:""}</h3>`+L.map(p=>{const k=lugar+"-"+p.key,on=planOn(p);return `<div class="puesto-row"><input type="checkbox" id="pk_${esc(p.key)}" ${p.opc?"data-pko":"data-pk"}="${esc(k)}" ${on?"checked":""}><label for="pk_${esc(p.key)}" style="margin:0;color:var(--ink)"><div class="kick">${esc(p.puesto)}${p.opc?" · opcional":""}</div><b style="font-size:16px">${esc(p.c.n)}</b><br><span class="tag">${esc(p.dosis)}</span>${p.guia?`<span class="mut sm" style="display:block;margin-top:4px">${esc(p.guia)}</span>`:""}</label></div>`}).join(""):""};
+      mainBlock=`<div class="card"><div class="row sb"><h3>Plan · semana ${sem>8?"8+":sem}</h3><div class="seg" style="flex:none"><button data-ab="A" class="${sesAB==="A"?"on":""}" aria-pressed="${sesAB==="A"}">Sesión A</button><button data-ab="B" class="${sesAB==="B"?"on":""}" aria-pressed="${sesAB==="B"}">Sesión B</button></div></div>
+      <p class="mut" style="margin:6px 0 8px">Te toca la <b>Sesión ${sug}</b>: alterna con la última. ${sem>8?"Terminaste las 8 semanas: sigue como en las semanas 5–6 y pide a Ángel la siguiente versión. ":""}Las cargas las eliges tú. Desmarca lo que no puedas hacer hoy. Si al minuto 32 no terminaste la fuerza, pasa a resistencia.</p>
+      ${P.length?grp("cal")+grp("ent")+grp("est"):`<p class="mut">No hay ejercicios del plan para ${lugar==="gym"?"gimnasio":"casa"}.</p>`}</div>`;
+    }else if(useFicha){
       const puestos=puestosActivos(sesAB);
       const calP=pool("cal"),estP=pool("est");
       const calSel=calP.filter(c=>S.sel[lugar+"-cal"+c.id]).length;
@@ -929,7 +997,7 @@ function vHoy(){
   }
 
   const totSel=M!=="vencida"?selectedCount(useFicha):0;
-  const stickyGo=M!=="vencida"?`<div class="hoy-bar"><button class="btn go${totSel?"":" empty"}" id="go">${ic("play")} ${useFicha?`Empezar Sesión ${sesAB}`:"Empezar sesión"} (${totSel})</button></div>`:"";
+  const stickyGo=M!=="vencida"?`<div class="hoy-bar"><button class="btn go${totSel?"":" empty"}" id="go">${ic("play")} ${useFicha||usaPlan()?`Empezar Sesión ${sesAB}`:"Empezar sesión"} (${totSel})</button></div>`:"";
   const dLeft=daysUntil(S.prof.vig);
   const vigWarn=(M==="prof"&&dLeft!==null&&dLeft>=0&&dLeft<=7)?` · <b>vence en ${dLeft===0?"hoy":dLeft+(dLeft===1?" día":" días")}</b>`:"";
 
@@ -1084,7 +1152,7 @@ const minDe=d=>{const m=String(d||"").trim().match(/^(\d{1,3})\s*(?:min|minutos?
 function buildItem(c,f,ov={}){
   const a=modo()==="prof"?authOf(c):{},last=lastOf(c.n);
   const dosis=ov.dosis||a.dosis||"";
-  return {id:c.id,n:c.n,puesto:ov.puesto||"",esSub:!!ov.esSub,tipo:c.tipo,fase:f,series:c.tipo==="f"?seriesDe(dosis):"",sets:[],hechas:0,kg:last?last.kg:"",reps:last?last.reps:"",lastRef:last,rpe:"",min:"",minPlan:minDe(dosis),mol:false,molS:"",estado:"",cal:"",nota:"",cond:a.cond||"",dosis,desc:+(ov.desc||a.desc)||0,demo:a.demo||"",auth:modo()==="prof"};
+  return {id:c.id,n:c.n,puesto:ov.puesto||"",esSub:!!ov.esSub,tipo:c.tipo,fase:f,series:c.tipo==="f"?seriesDe(dosis):"",sets:[],hechas:0,kg:last?last.kg:"",reps:last?last.reps:"",lastRef:last,rpe:"",min:"",minPlan:minDe(dosis),mol:false,molS:"",estado:"",cal:"",nota:"",cond:a.cond||"",dosis,desc:+(ov.desc||a.desc)||0,demo:a.demo||"",auth:modo()==="prof",guia:ov.guia||"",plan:usaPlan()&&PLAN_IDS.has(c.id)};
 }
 
 function startSession(){if(S.draft&&S.draft.items&&S.draft.items.length&&!confirm("Tienes una sesión pendiente. ¿Descartarla y empezar otra? Lo que anotaste en ella se perderá."))return;xpReset();
@@ -1093,7 +1161,9 @@ function startSession(){if(S.draft&&S.draft.items&&S.draft.items.length&&!confir
   const fichaTotal=M==="prof"?((S.ficha.A||[]).filter(p=>p.rev===S.prof.fecha).length+(S.ficha.B||[]).filter(p=>p.rev===S.prof.fecha).length):0;
   const useFicha=M==="prof"&&fichaTotal>0;
 
-  if(useFicha){
+  if(usaPlan()){
+    planPuestos(sesAB).filter(planOn).forEach(p=>items.push(buildItem(p.c,p.fase,{puesto:p.puesto,dosis:p.dosis,desc:p.desc,guia:p.guia})));
+  }else if(useFicha){
     pool("cal").forEach(c=>{if(S.sel[lugar+"-cal"+c.id])items.push(buildItem(c,"cal"))});
     puestosActivos(sesAB).forEach(p=>{if(!skipPuesto.has(lugar+"-"+p.key))items.push(buildItem(p.c,"ent",{puesto:p.puesto,esSub:p.esSub,dosis:p.dosis,desc:p.desc}))});
     pool("est").forEach(c=>{if(S.sel[lugar+"-est"+c.id])items.push(buildItem(c,"est"))});
@@ -1102,7 +1172,7 @@ function startSession(){if(S.draft&&S.draft.items&&S.draft.items.length&&!confir
   }
 
   if(!items.length)return toast("Elige al menos una actividad",1);
-  run={ini:Date.now(),lugar,sem,fase:"cal",p:0,items,eventos:[],entIni:null,tope:false};nextPhase(true);wake(true);ac();ui("welcome");openLayer("wo");renderRun();saveDraft();setTimeout(()=>say("start",run&&run.fase==="cal"?"Empezamos calentando.":""),450);
+  run={ini:Date.now(),lugar,sem,fase:"cal",p:0,items,eventos:[],entIni:null,tope:false,ab:(usaPlan()||useFicha)?sesAB:"",plan:usaPlan()};nextPhase(true);wake(true);ac();ui("welcome");openLayer("wo");renderRun();saveDraft();setTimeout(()=>say("start",run&&run.fase==="cal"?"Empezamos calentando.":""),450);
 }
 
 const list=f=>run.items.filter(i=>i.fase===f);
@@ -1124,12 +1194,12 @@ const demo=it.demo?`<a class="how" href="${esc(it.demo)}" target="_blank" rel="n
 const puestoKick=it.puesto?` · ${esc(it.puesto)}${it.esSub?" (sustituto)":""}`:"";
 const lastTxt=(it.lastRef&&(it.lastRef.kg||it.lastRef.reps))?`<p class="mut sm" style="margin:6px 0 0">Última vez (${esc(it.lastRef.f)}): ${it.lastRef.kg?`${esc(it.lastRef.kg)} kg`:""}${it.lastRef.kg&&it.lastRef.reps?" × ":""}${it.lastRef.reps?`${esc(it.lastRef.reps)} reps`:""}${it.lastRef.rpe?` · esfuerzo ${esc(it.lastRef.rpe)}`:""}</p>`:"";
 if(it.lock){body=`<div class="card guide"><div class="kick">${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}<p class="warnt">Esta actividad ya no está vigente con la revisión actual. Se conserva lo que anotaste; no se pueden agregar series.</p></div>`}
-else if(it.tipo==="t"||run.fase!=="ent"){body=`<div class="card guide"><div class="kick">${FASES.find(f=>f[0]===run.fase)[1]} · ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}${it.auth?`<span class="tag ok">autorizado</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${demo}
+else if(it.tipo==="t"||run.fase!=="ent"){body=`<div class="card guide"><div class="kick">${FASES.find(f=>f[0]===run.fase)[1]} · ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}${it.auth?`<span class="tag ok">autorizado</span>`:it.plan?`<span class="tag rep">plan propuesto, sin validar</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${it.guia?`<p class="mut sm" style="margin:4px 0 0">${esc(it.guia)}</p>`:""}${demo}
 <div class="grid" style="margin-top:10px"><div><label for="f_min">Minutos hechos</label><input id="f_min" inputmode="decimal" value="${esc(it.min)}"></div><div style="display:flex;align-items:flex-end">${it.minPlan?`<button data-rest="${it.minPlan*60}" data-lab="${esc(it.n.slice(0,22))}" style="width:100%">${ic("timer")} Cronómetro ${it.minPlan} min</button>`:""}</div></div></div>`}
 else{const h=it.sets.length,n=+it.series||0,key=run.fase+run.p+"-"+h,pop=run._k!==key;run._k=key;
 const rpeBtns=Array.from({length:10},(_,k)=>{const v=String(k+1);return `<button type="button" data-rpe="${v}" class="${String(it.rpe)===v?"on":""}" aria-pressed="${String(it.rpe)===v}">${v}</button>`}).join("");
 const chips=h?`<div class="chips">${it.sets.map((x,k)=>`<span class="tag">${k+1}) ${x.kg||0} kg × ${x.reps||"?"}${x.rpe?` · RPE ${x.rpe}`:""}</span>`).join("")}<button type="button" id="undo" style="min-height:44px;padding:0 10px;font-size:13px" aria-label="Quitar última serie">${ic("undo",15)} Quitar última</button></div>`:"";
-body=`<div class="card guide"><div class="kick">Ejercicio ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}${it.auth?`<span class="tag ok">autorizado</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${lastTxt}${demo}
+body=`<div class="card guide"><div class="kick">Ejercicio ${run.p+1} de ${L.length}${puestoKick}</div><h2 style="margin:6px 0">${esc(it.n)}</h2>${notaFija(it)}${it.auth?`<span class="tag ok">autorizado</span>`:it.plan?`<span class="tag rep">plan propuesto, sin validar</span>`:`<span class="tag rep">reportado, sin validar</span>`}${condB}${it.dosis?`<p class="mut">Pauta: ${esc(it.dosis)}</p>`:""}${it.guia?`<p class="mut sm" style="margin:4px 0 0">${esc(it.guia)}</p>`:""}${lastTxt}${demo}
 ${n?`<div class="setbig${pop?" pop":""}">${h>=n?`<b class="okc">${ic("check",44)}</b><span>${n} de ${n} series</span>`:`<b>Serie ${h+1}</b><span>de ${n}</span>`}</div>`:`<p style="margin:10px 0 4px"><b>¿Cuántas series harás?</b></p><div class="seg">${[1,2,3,4,5].map(k=>`<button data-ns="${k}">${k}</button>`).join("")}</div>`}
 ${h<n||!n?`<div class="grid cr" style="margin-top:8px"><div><label for="f_kg">Carga (kg)</label><div class="step"><button data-st="kg|-2.5" aria-label="Menos 2.5 kilos">${ic("minus")}</button><input id="f_kg" inputmode="decimal" autocomplete="off" value="${esc(it.kg)}"><button data-st="kg|2.5" aria-label="Más 2.5 kilos">${ic("plus")}</button></div></div><div><label for="f_reps">Repeticiones</label><div class="step"><button data-st="reps|-1" aria-label="Menos una repetición">${ic("minus")}</button><input id="f_reps" inputmode="numeric" value="${esc(it.reps)}"><button data-st="reps|1" aria-label="Más una repetición">${ic("plus")}</button></div></div><div style="grid-column:1/-1"><label>Esfuerzo de esta serie (1–10)</label><div class="rpe-grid" role="group" aria-label="Esfuerzo 1 a 10">${rpeBtns}</div><div class="rpe-scale"><span>1 Suave</span><span>5 Moderado</span><span>10 Máximo</span></div><div class="rpe" id="rpeT">${esc(RPE[it.rpe]||"")}</div></div></div>`:""}
 ${chips}</div>`}
@@ -1159,10 +1229,10 @@ it.hechas=h;if(it.estado==="sin iniciar por tiempo"&&h)it.estado="";if(!it.estad
 if(h){const l=it.sets[h-1];it.kg=l.kg;it.reps=String(l.reps??"");it.rpe=l.rpe}}
 function finish(partial){grab();stopRest();const items=run.items.map(it=>{const c=structuredClone(it);fixEstado(c,partial);delete c.id;delete c.auth;delete c.demo;delete c.minPlan;delete c.desc;delete c.lastRef;return c});
 if(partial)run.eventos.push({t:"cierre",txt:"terminó antes y guardó"});
-const s={ini:run.ini,lugar:run.lugar,sem:run.sem,dur:(run.usado&&run.fase!=="est"?run.usado:(Date.now()-run.ini)/1000),items,eventos:run.eventos,tema:TH.t};
+const s={ini:run.ini,lugar:run.lugar,sem:run.sem,dur:(run.usado&&run.fase!=="est"?run.usado:(Date.now()-run.ini)/1000),items,eventos:run.eventos,tema:TH.t,ab:run.ab||"",plan:!!run.plan};
 S.ses.push(s);const prevDraft=S.draft;S.draft=null;
 if(!save()){S.ses.pop();S.draft=prevDraft;$("poster").innerHTML=`<div class="kick">No se guardó</div><h2 style="margin:6px 0">Tu sesión sigue aquí</h2><p class="mut">El teléfono no permitió guardar. No cierres la app: reintenta o copia la sesión para no perderla.</p><button class="btn" id="retry">Reintentar</button><button id="copySes" style="width:100%;margin-top:8px">Copiar sesión</button><button id="sumX" style="width:100%;margin-top:8px">Volver a la sesión</button>`;window.__pend=s;openLayer("sum");return}
-wake(false);clearInterval(tick);run=null;sem=null;closeLayer("wo");
+wake(false);clearInterval(tick);run=null;sem=null;planAbManual=false;closeLayer("wo");
 const ser=s.items.reduce((a,i)=>a+(i.sets?i.sets.length:0),0),V=s.items.reduce((a,i)=>a+vol(i),0),rp=s.items.flatMap(i=>(i.sets||[]).filter(x=>x.rpe).map(x=>+x.rpe));
 $("poster").innerHTML=`${picado()}<div class="kick" style="margin-top:34px">${esc(TH.t)}</div>${S.cfg.masc?vidTag("celebra","xp-big"):""}<h1>Sesión registrada</h1><p class="mut">Gracias por anotar lo que pasó, completo o no.</p><div class="stats"><div class="stat"><b>${fmt(s.dur)}</b><span>min</span></div><div class="stat"><b>${ser}</b><span>series</span></div><div class="stat"><b>${rp.length?(rp.reduce((a,b)=>a+b,0)/rp.length).toFixed(1):"–"}</b><span>esfuerzo</span></div></div>${V?`<p class="mut">Volumen: ${Math.round(V).toLocaleString("es-MX")} kg (suma de carga × repeticiones de cada serie)</p>`:""}<button class="btn" id="sumX">Listo</button>`;
 openLayer("sum");playAll($("poster"));confetti();ui("save");hap("done");tab="reg";render()}
@@ -1199,18 +1269,23 @@ function updateGoBtn(){
   const M=modo();const fTot=M==="prof"?((S.ficha.A||[]).filter(p=>p.rev===S.prof.fecha).length+(S.ficha.B||[]).filter(p=>p.rev===S.prof.fecha).length):0;
   const uF=M==="prof"&&fTot>0;const cnt=selectedCount(uF);
   goBtn.classList.toggle("empty",cnt===0);
-  goBtn.innerHTML=`${ic("play")} ${uF?`Empezar Sesión ${sesAB}`:"Empezar sesión"} (${cnt})`;
+  goBtn.innerHTML=`${ic("play")} ${uF||usaPlan()?`Empezar Sesión ${sesAB}`:"Empezar sesión"} (${cnt})`;
 }
 
 document.addEventListener("click",e=>{const t=e.target.closest("button,input[type=checkbox]");if(!t||t.disabled)return;const d=t.dataset,id=t.id;
 if(d.t){ui("nav");tab=d.t;return render(true)}
 if(d.l){ui("sel");lugar=d.l;try{localStorage.setItem("xolo-lugar",lugar)}catch(x){}return render(false,true)}
-if(d.ab){ui("sel");sesAB=d.ab;try{localStorage.setItem("xolo-ab",sesAB)}catch(x){}return render(false,true)}
+if(d.ab){ui("sel");sesAB=d.ab;planAbManual=true;try{localStorage.setItem("xolo-ab",sesAB)}catch(x){}return render(false,true)}
 if(d.sem){ui("sel");sem=sem===d.sem?null:d.sem;return render(false,true)}
 if(d.th){ui("sel");S.cfg.tema=d.th;applyTheme();save();return render(false,true)}
 if(d.cf){ui("sel");catFilt=d.cf;return render(false,true)}
 if(id==="verPlan")return showPlanVigente();
 if(id==="planCopy")return copyText($("poster").querySelector("pre").textContent,"Plan vigente copiado");
+if(id==="planOn"){if(!confirm("Se agregan a tu rutina los ejercicios del plan y Hoy te mostrará la Sesión A o B. Las cargas las eliges tú. ¿Activar el plan?"))return;const pr=structuredClone(RU()),pp=structuredClone(S.plan);const nuevos=[...PLAN_IDS].filter(x=>BYID[x]&&!BYID[x].prov&&!S.rut.add.includes(x));S.rut.add.push(...nuevos);S.plan={on:true,ini:todayStr(),added:nuevos};planAbManual=false;if(save(true)){ui("sel");toast("Plan activado · semana 1");tab="hoy";return render(true)}S.rut=pr;S.plan=pp;return render(false,true)}
+if(id==="planOff"){if(!confirm("¿Desactivar el plan? Tus registros se conservan y se quitan de tu rutina los ejercicios que agregó el plan."))return;const pr=structuredClone(RU()),pp=structuredClone(S.plan);S.rut.add=S.rut.add.filter(x=>!(pp.added||[]).includes(x));S.plan={on:false,ini:"",added:[]};if(save(true)){ui("sel");toast("Plan desactivado")}else{S.rut=pr;S.plan=pp}return render(false,true)}
+if(id==="planReset"){if(!confirm("¿Volver a la semana 1 del plan? Tus registros se conservan."))return;const pp=structuredClone(S.plan);S.plan.ini=todayStr();if(save(true))toast("Plan en semana 1");else S.plan=pp;return render(false,true)}
+if(id==="planCopia"){return copyText(planTexto(),"Plan copiado")}
+if(d.pko){ui("sel");if(t.checked)skipPuesto.add(d.pko);else skipPuesto.delete(d.pko);return updateGoBtn()}
 if(d.pk){ui("sel");if(t.checked)skipPuesto.delete(d.pk);else skipPuesto.add(d.pk);return updateGoBtn()}
 if(d.sel){ui("sel");const [f,cid]=d.sel.split("|"),k=lugar+"-"+f+cid;if(t.checked)S.sel[k]=true;else delete S.sel[k];save();
   const card=t.closest(".card"),det=t.closest("details");
